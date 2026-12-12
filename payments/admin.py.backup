@@ -1,0 +1,32 @@
+from django.contrib import admin
+from .models import Payment
+
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = (
+        'id',
+        'farmer',
+        'amount',
+        'payment_method',
+        'payment_type',
+        'status',
+        'created_at',
+    )
+
+    list_filter = (
+        'payment_method',
+        'payment_type',
+        'status',
+    )
+
+    search_fields = (
+        'farmer__full_name',
+        'farmer__farmer_code',
+        'transaction_reference',
+    )
+
+    readonly_fields = (
+        'created_at',
+        'verified_at',
+    )

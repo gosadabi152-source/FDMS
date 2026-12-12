@@ -1,0 +1,73 @@
+from django import forms
+from django.contrib import admin
+from django.utils import timezone
+
+from .models import Payment
+
+
+class PaymentAdminForm(forms.ModelForm):
+    class Meta:
+        model = Payment
+        fields = '__all__'
+
+    def clean(self):
+        cleaned_data = super().clean()
+        status = cleaned_data.get('status')
+        note = cleaned_data.get('verification_note', '')
+
+        if status in ('PAID', 'REJECTED') and not note.strip():
+            self.add_error(
+                'verification_note',
+                'Enter a verification note before changing this status.'
+            )
+
+        return cleaned_data
+
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    form = PaymentAdminForm
+
+    list_display = (
+        'id',
+        'farmer',
+        'amount',
+        'payment_method',
+        'payment_type',
+        'status',
+        'verified_by',
+        'created_at',
+    )
+
+    list_filter = (
+        'payment_method',
+        'payment_type',
+        'status',
+    )
+
+    search_fields = (
+        'farmer__full_name',
+        'farmer__farmer_code',
+        'transaction_reference',
+    )
+
+    readonly_fields = (
+        'created_at',
+        'verified_at',
+        'verified_by',
+    )
+
+    def save_model(self, request, obj, form, change):
+        old_status = None
+
+        if change and obj.pk:
+            old_status = Payment.objects.get(pk=obj.pk).status
+
+        if (
+            obj.status in ('PAID', 'REJECTED')
+            and old_status != obj.status
+        ):
+            obj.verified_by = request.user
+            obj.verified_at = timezone.now()
+
+        super().save_model(request, obj, form, change)

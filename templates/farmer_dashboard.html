@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - FDMS</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>🌱 FDMS - Farmer Dashboard</h1>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</header>
+
+<main>
+    <h2>Welcome, {{ request.user.username }}</h2>
+
+    <section class="card">
+        <h2>💳 Payment Management</h2>
+        <p>Submit payments and check your payment history.</p>
+        <a href="{% url 'payment_list' %}">
+            <button type="button">💳 My Payments</button>
+        </a>
+    </section>
+
+
+    {% if farmer %}
+        <section class="card">
+            <h2>👨‍🌾 My Farmer Profile</h2>
+            <p><strong>Name:</strong> {{ farmer.full_name }}</p>
+            <p><strong>Farmer Code:</strong> {{ farmer.farmer_code }}</p>
+            <p><strong>Phone:</strong> {{ farmer.phone }}</p>
+            <p><strong>Region:</strong> {{ farmer.region }}</p>
+            <p><strong>Woreda:</strong> {{ farmer.woreda }}</p>
+            <p><strong>Kebele:</strong> {{ farmer.kebele }}</p>
+            <p><strong>Farm Area:</strong> {{ farmer.farm_area }} Hectares</p>
+        </section>
+
+        <section class="card">
+            <h2>📋 My Fertilizer Distributions</h2>
+
+            {% for item in distributions %}
+                <div class="card">
+                    <p><strong>Fertilizer:</strong> {{ item.fertilizer.name }}</p>
+                    <p><strong>Quantity:</strong> {{ item.quantity }} Qtl</p>
+                    <p><strong>Date:</strong> {{ item.distribution_date }}</p>
+                    <p><strong>Status:</strong> {{ item.get_status_display }}</p>
+                </div>
+            {% empty %}
+                <p>No fertilizer distributions found.</p>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p>Your farmer account is not linked to a farmer record. Contact the administrator.</p>
+    {% endif %}
+</main>
+
+</body>
+</html>

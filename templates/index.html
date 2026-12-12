@@ -1,0 +1,348 @@
+﻿<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FDMS Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <h2>ðŸŒ± FDMS</h2>
+        <div>
+            <button id="themeBtn">ðŸŒ™ Dark</button>
+
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <h1>Fertilizer Distribution</h1>
+            <p>Management System</p>
+            <p>Welcome to FDMS Dashboard</p>
+        </section>
+
+        <section class="stats">
+            <div class="card">
+                <h3>Farmers</h3>
+                <p id="farmerCount">{{ farmer_count }}</p>
+            </div>
+            <div class="card">
+                <h3>Fertilizers</h3>
+                <p>{{ fertilizer_count }}</p>
+            </div>
+            <div class="card">
+                <h3>Distributions</h3>
+                <p>{{ distribution_count }}</p>
+            </div>
+        </section>
+
+
+        <section class="farmer-registration">
+            <h2>ðŸ‘¨â€ðŸŒ¾ Register New Farmer</h2>
+
+            <form id="farmerForm">
+    {% csrf_token %}
+
+                <label>Farmer Code</label>
+                <input type="text" id="farmer_code"
+                       placeholder="Example: FRM003" required>
+
+                <label>Full Name</label>
+                <input type="text" id="full_name"
+                       placeholder="Enter full name" required>
+
+                <label>Phone</label>
+                <input type="tel" id="phone"
+                       placeholder="Enter phone number" required>
+
+                <label>Region</label>
+                <input type="text" id="region"
+                       placeholder="Enter region" required>
+
+                <label>Woreda</label>
+                <input type="text" id="woreda"
+                       placeholder="Enter woreda" required>
+
+                <label>Kebele</label>
+                <input type="text" id="kebele"
+                       placeholder="Enter kebele" required>
+
+                <label>Farm Area (Hectares)</label>
+                <input type="number" id="farm_area"
+                       step="0.01" min="0.01"
+                       placeholder="Example: 10" required>
+
+                <button type="submit">Register Farmer</button>
+
+            </form>
+        </section>
+
+
+        <section class="farmer-list">
+    <h2>ðŸ‘¨â€ðŸŒ¾ Registered Farmers</h2>
+
+    {% if farmers %}
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Farmer Code</th>
+                    <th>Full Name</th>
+                    <th>Phone</th>
+                    <th>Region</th>
+                    <th>Woreda</th>
+                    <th>Kebele</th>
+                    <th>Farm Area (Ha)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for farmer in farmers %}
+                <tr>
+                    <td>{{ farmer.farmer_code }}</td>
+                    <td>{{ farmer.full_name }}</td>
+                    <td>{{ farmer.phone }}</td>
+                    <td>{{ farmer.region }}</td>
+                    <td>{{ farmer.woreda }}</td>
+                    <td>{{ farmer.kebele }}</td>
+                    <td>{{ farmer.farm_area }}</td>
+                    <td>
+                        <button type="button"
+                                class="edit-btn"
+                                onclick="editFarmer({{ farmer.id }})">
+                            âœï¸ Edit
+                        </button>
+                        <button type="button"
+                                class="delete-btn"
+                                onclick="deleteFarmer({{ farmer.id }})">
+                            ðŸ—‘ï¸ Delete
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No registered farmers yet.</p>
+    {% endif %}
+</section>
+
+        <section class="fertilizer-registration">
+            <h2>ðŸŒ± Register New Fertilizer</h2>
+
+            <form id="fertilizerForm">
+                <label>Fertilizer Name</label>
+                <input type="text" id="fertilizer_name"
+                       placeholder="Example: Urea Fertilizer" required>
+
+                <label>Fertilizer Code</label>
+                <input type="text" id="fertilizer_code"
+                       placeholder="Example: FERT004" required>
+
+                <label>Product Type</label>
+                <select id="product_type" required>
+                    <option value="">Select Product</option>
+                    <option value="UREA">Urea</option>
+                    <option value="DAP">DAP</option>
+                </select>
+
+                <label>Quantity (Qtl)</label>
+                <input type="number" id="fertilizer_quantity"
+                       min="0" step="0.01" required>
+
+                <button type="submit">Register Fertilizer</button>
+            </form>
+        </section>
+
+        <section class="registered-fertilizers">
+            <h2>ðŸ“¦ Registered Fertilizers</h2>
+
+            {% if fertilizers %}
+            <div class="fertilizer-list-container">
+                {% for fertilizer in fertilizers %}
+                <div class="card fertilizer-item">
+                    <h3>{{ fertilizer.name }}</h3>
+                    <p>Code: {{ fertilizer.fertilizer_code }}</p>
+                    <p>Type: {{ fertilizer.get_product_type_display }}</p>
+                    <p>Quantity: {{ fertilizer.quantity }} {{ fertilizer.unit }}</p>
+
+                    <div class="fertilizer-actions">
+                        <button type="button" class="edit-btn"
+                            onclick="editFertilizer({{ fertilizer.id }})">
+                            âœï¸ Edit
+                        </button>
+
+                        <button type="button" class="delete-btn"
+                            onclick="deleteFertilizer({{ fertilizer.id }})">
+                            ðŸ—‘ï¸ Delete
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p>No fertilizers registered yet.</p>
+            {% endif %}
+        </section>
+
+        <section class="fertilizers">
+            <h2>Fertilizer Products</h2>
+            <div class="product">
+                <img src="images/urea.jpg" alt="Urea fertilizer">
+                <h3>Urea 46-0-0</h3>
+                <p>Nitrogen Fertilizer</p>
+            </div>
+            <div class="product">
+                <img src="images/dap.jpg" alt="DAP fertilizer">
+                <h3>DAP 18-46-0</h3>
+                <p>Phosphorus and Nitrogen</p>
+            </div>
+        </section>
+
+
+        <section class="stock-management">
+            <h2>ðŸ“¦ Stock Management</h2>
+
+            <form id="stockForm">
+                <label>Choose Fertilizer</label>
+                <select id="stock_fertilizer" required>
+                    <option value="">Select Fertilizer</option>
+                    {% for fertilizer in fertilizers %}
+                    <option value="{{ fertilizer.id }}">
+                        {{ fertilizer.name }} - {{ fertilizer.fertilizer_code }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Transaction Type</label>
+                <select id="transaction_type" required>
+                    <option value="IN">Stock IN</option>
+                    <option value="OUT">Stock OUT</option>
+                </select>
+
+                <label>Quantity (Qtl)</label>
+                <input type="number" id="stock_quantity"
+                    min="0.01" step="0.01" required>
+
+                <label>Description</label>
+                <input type="text" id="stock_description"
+                    placeholder="Enter description">
+
+                <button type="submit">Save Stock Transaction</button>
+            </form>
+
+            <h3>Available Stock</h3>
+            <div id="stockBalanceList">
+                Loading stock balance...
+            </div>
+
+            <h3>Stock Transaction History</h3>
+            <div id="stockTransactionList">
+                Loading transactions...
+            </div>
+        </section>
+
+        <section class="fertilizer-calculator">
+            <h2>ðŸ§® Fertilizer Price Calculator</h2>
+            <p>Enter the fertilizer quantities in quintals.</p>
+
+            <label>Urea Quantity (Quintals)</label>
+            <input type="number" id="calcUrea" min="0" step="0.01" value="0">
+
+            <p>Urea Price: <strong id="calcUreaPrice">Loading...</strong></p>
+
+            <label>DAP Quantity (Quintals)</label>
+            <input type="number" id="calcDap" min="0" step="0.01" value="0">
+
+            <p>DAP Price: <strong id="calcDapPrice">Loading...</strong></p>
+
+            <hr>
+            <h3>Total: <span id="calcTotal">0.00 Birr</span></h3>
+            <p id="calcMessage"></p>
+        </section>
+
+        <section class="distribution-form-section">
+            <h2>ðŸšš Register New Distribution</h2>
+
+            <form id="distributionForm">
+                <label>Choose Farmer</label>
+                <select id="distribution_farmer" required>
+                    <option value="">Select Farmer</option>
+                    {% for farmer in farmers %}
+                    <option value="{{ farmer.id }}">
+                        {{ farmer.full_name }} - {{ farmer.farmer_code }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Choose Fertilizer</label>
+                <select id="distribution_fertilizer" required>
+                    <option value="">Select Fertilizer</option>
+                    {% for fertilizer in fertilizers %}
+                    <option value="{{ fertilizer.id }}">
+                        {{ fertilizer.name }} - {{ fertilizer.fertilizer_code }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Quantity (Qtl)</label>
+                <input type="number" id="distribution_quantity"
+                    min="0.01" step="0.01" required>
+
+                <label>Distribution Date</label>
+                <input type="date" id="distribution_date" required>
+
+                <button type="submit">Save Distribution</button>
+            </form>
+
+            <div id="distributionMessage"></div>
+        </section>
+
+        <section class="recent-distributions">
+            <h2>ðŸ“‹ Distribution History</h2>
+
+            {% if recent_distributions %}
+            <div class="distribution-list">
+                {% for item in recent_distributions %}
+                <div class="card distribution-item">
+                    <h3>ðŸ‘¨â€ðŸŒ¾ {{ item.farmer.full_name }}</h3>
+
+                    <p><strong>Fertilizer:</strong>
+                        {{ item.fertilizer.name }}
+                    </p>
+
+                    <p><strong>Quantity:</strong>
+                        {{ item.quantity }} {{ item.fertilizer.unit }}
+                    </p>
+
+                    <p><strong>Date:</strong>
+                        {{ item.distribution_date }}
+                    </p>
+
+                    <p><strong>Status:</strong>
+                        <span class="distribution-status {{ item.status|lower }}">
+                            {{ item.get_status_display }}
+                        </span>
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p>No distributions recorded yet.</p>
+            {% endif %}
+        </section>
+
+    </main>
+
+    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/calculator.js' %}"></script>
+</body>
+</html>
+

@@ -1,0 +1,27 @@
+from django.shortcuts import render
+from farmers.models import Farmer
+from fertilizers.models import Fertilizer
+from distribution.models import Distribution
+
+
+def home(request):
+    farmer_count = Farmer.objects.count()
+    fertilizer_count = Fertilizer.objects.count()
+    distribution_count = Distribution.objects.count()
+
+    farmers = Farmer.objects.all().order_by('-registered_at')
+    fertilizers = Fertilizer.objects.all().order_by('-created_at')
+
+    recent_distributions = Distribution.objects.select_related(
+        'farmer', 'fertilizer'
+    ).order_by('-created_at')
+
+    context = {
+        'farmer_count': farmer_count,
+        'fertilizer_count': fertilizer_count,
+        'distribution_count': distribution_count,
+        'recent_distributions': recent_distributions,
+        'farmers': farmers,\n        'fertilizers': fertilizers,
+    }
+
+    return render(request, 'index.html', context)

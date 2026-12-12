@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Payments - FDMS</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>🌱 FDMS - My Payments</h1>
+    <a href="{% url 'home' %}">Dashboard</a>
+</header>
+
+<main>
+    <section class="card">
+        <h2>💳 Submit New Payment</h2>
+
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST" action="{% url 'submit_payment' %}">
+            {% csrf_token %}
+
+            <label>Select Your Order</label>
+            <select name="order_id" id="order_id" required>
+                <option value="">Select Order</option>
+                {% for order in orders %}
+                    <option value="{{ order.id }}"
+                            data-total="{{ order.total_amount }}">
+                        {{ order.order_number }} -
+                        {{ order.total_amount }} Birr
+                    </option>
+                {% empty %}
+                    <option value="">No unpaid orders available</option>
+                {% endfor %}
+            </select>
+
+            <label>Amount (Birr)</label>
+            <input
+                type="number"
+                id="amount"
+                step="0.01"
+                readonly
+                placeholder="Select an order first"
+            >
+
+            <label>Payment Method</label>
+            <select name="payment_method" required>
+                <option value="">Select Method</option>
+                <option value="TELEBIRR">Telebirr</option>
+                <option value="CBE">CBE</option>
+                <option value="EBIRR">eBirr</option>
+                <option value="AWASH">Awash Bank</option>
+                <option value="ZEMEN">Zemen Bank</option>
+                <option value="SINQEE">Siinqee Bank</option>
+                <option value="OROMIA">Oromia Bank</option>
+                <option value="OCB">Oromia Cooperative Bank</option>
+                <option value="OTHER">Other Bank</option>
+            </select>
+
+            <label>Payment Type</label>
+            <select name="payment_type" required>
+                <option value="">Select Type</option>
+                <option value="MANUAL">Manual Payment</option>
+                <option value="ONLINE">Online Payment</option>
+            </select>
+
+            <label>Transaction Reference</label>
+            <input
+                type="text"
+                name="transaction_reference"
+                maxlength="100"
+                placeholder="Enter receipt/reference number"
+            >
+
+            <button type="submit">Submit Payment</button>
+        </form>
+
+        <p>New payments remain Pending until the administrator verifies them.</p>
+        <p>Online payment is not yet connected to a real payment gateway.</p>
+    </section>
+
+    <section class="card">
+        <h2>📋 My Payment History</h2>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order Number</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Type</th>
+                        <th>Reference</th>
+                        <th>Status</th>
+                        <th>Verification Note</th>
+                        <th>Verified At</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in payments %}
+                    <tr>
+                        <td>
+                            {% if payment.order %}
+                                {{ payment.order.order_number }}
+                            {% else %}
+                                Legacy Payment
+                            {% endif %}
+                        </td>
+                        <td>{{ payment.amount }} Birr</td>
+                        <td>{{ payment.get_payment_method_display }}</td>
+                        <td>{{ payment.get_payment_type_display }}</td>
+                        <td>{{ payment.transaction_reference|default:"-" }}</td>
+                        <td>{{ payment.get_status_display }}</td>
+                        <td>{{ payment.verification_note|default:"-" }}</td>
+                        <td>{{ payment.verified_at|default:"-" }}</td>
+                        <td>{{ payment.created_at }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9">No payments found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script>
+    const orderSelect = document.getElementById('order_id');
+    const amountInput = document.getElementById('amount');
+
+    orderSelect.addEventListener('change', function () {
+        const selectedOption = this.options[this.selectedIndex];
+        amountInput.value = selectedOption.dataset.total || '';
+    });
+</script>
+
+</body>
+</html>

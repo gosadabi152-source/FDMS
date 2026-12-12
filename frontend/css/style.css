@@ -1,0 +1,829 @@
+
+/* Dark Mode */
+body.dark-theme {
+    background: #17231b;
+    color: #ffffff;
+}
+
+body.dark-theme .header {
+    background: #101a13;
+}
+
+body.dark-theme .card,
+body.dark-theme .product {
+    background: #26372b;
+    color: #ffffff;
+}
+
+body.dark-theme .card p,
+body.dark-theme .product h3 {
+    color: #82d99a;
+}
+
+
+/* Dark Mode */
+body.dark-theme {
+    background: #17231b;
+    color: #ffffff;
+}
+
+body.dark-theme .header {
+    background: #101a13;
+}
+
+body.dark-theme .card,
+body.dark-theme .product {
+    background: #26372b;
+    color: #ffffff;
+}
+
+body.dark-theme .card p,
+body.dark-theme .product h3 {
+    color: #82d99a;
+}
+
+
+/* FDMS Dashboard Design */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f7f3;
+    color: #24352a;
+}
+
+.header {
+    background: #176b3a;
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h2 {
+    margin: 0;
+}
+
+.header button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 25px auto;
+}
+
+.welcome {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card, .product {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.card p {
+    color: #176b3a;
+    font-weight: bold;
+}
+
+.fertilizers h2,
+.recent-distributions h2 {
+    margin-bottom: 15px;
+}
+
+.fertilizers {
+    margin-bottom: 28px;
+}
+
+.product {
+    margin-bottom: 15px;
+}
+
+.product img {
+    width: 100%;
+    max-height: 160px;
+    object-fit: contain;
+}
+
+.distribution-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.distribution-item {
+    border-left: 5px solid #219653;
+}
+
+.distribution-item h3 {
+    color: #176b3a;
+}
+
+/* Dark Mode */
+body.dark-theme {
+    background: #17231b;
+    color: white;
+}
+
+body.dark-theme .header {
+    background: #101a13;
+}
+
+body.dark-theme .welcome,
+body.dark-theme .card,
+body.dark-theme .product {
+    background: #26372b;
+    color: white;
+}
+
+body.dark-theme .card p,
+body.dark-theme .product h3,
+body.dark-theme .distribution-item h3 {
+    color: #82d99a;
+}
+
+@media (max-width: 600px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .welcome {
+        padding: 18px;
+    }
+}
+
+/* Farmer Registration Form */
+.farmer-registration {
+    background: white;
+    padding: 22px;
+    margin: 25px 0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.farmer-registration h2 {
+    color: #176b3a;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+#farmerForm {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+#farmerForm label {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+#farmerForm input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5ce;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+#farmerForm input:focus {
+    border-color: #176b3a;
+    box-shadow: 0 0 4px #176b3a55;
+}
+
+#farmerForm button {
+    background: #176b3a;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+#farmerForm button:active {
+    opacity: 0.8;
+}
+
+/* Dark Mode Form */
+body.dark-theme .farmer-registration {
+    background: #26372b;
+    color: white;
+}
+
+body.dark-theme .farmer-registration h2 {
+    color: #82d99a;
+}
+
+body.dark-theme #farmerForm input {
+    background: #17231b;
+    color: white;
+    border-color: #526657;
+}
+
+body.dark-theme #farmerForm label {
+    color: white;
+}
+
+/* Registered Farmers */
+.farmer-list {
+    margin: 25px 0;
+}
+
+.farmer-list h2 {
+    color: #176b3a;
+    margin-bottom: 18px;
+}
+
+.farmer-list-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.farmer-item {
+    border-left: 5px solid #176b3a;
+}
+
+.farmer-item h3 {
+    color: #176b3a;
+    margin-top: 0;
+}
+
+.farmer-item p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+body.dark-theme .farmer-list h2,
+body.dark-theme .farmer-item h3 {
+    color: #82d99a;
+}
+
+body.dark-theme .farmer-item {
+    background: #26372b;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .farmer-list-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Fertilizer Registration Form */
+.fertilizer-registration {
+    background: white;
+    padding: 22px;
+    margin: 25px 0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.fertilizer-registration h2 {
+    color: #176b3a;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+#fertilizerForm {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+#fertilizerForm label {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+#fertilizerForm input,
+#fertilizerForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5ce;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#fertilizerForm button {
+    background: #176b3a;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+body.dark-theme .fertilizer-registration {
+    background: #26372b;
+    color: white;
+}
+
+body.dark-theme .fertilizer-registration h2 {
+    color: #82d99a;
+}
+
+body.dark-theme #fertilizerForm input,
+body.dark-theme #fertilizerForm select {
+    background: #17231b;
+    color: white;
+    border-color: #526657;
+}
+
+/* Registered Fertilizers Design */
+.registered-fertilizers {
+    margin: 25px 0;
+}
+
+.registered-fertilizers h2 {
+    color: #176b3a;
+    margin-bottom: 18px;
+}
+
+.fertilizer-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.fertilizer-item {
+    border-left: 5px solid #176b3a;
+}
+
+.fertilizer-item h3 {
+    color: #176b3a;
+    margin-top: 0;
+}
+
+.fertilizer-item p {
+    margin: 8px 0;
+}
+
+body.dark-theme .registered-fertilizers h2,
+body.dark-theme .fertilizer-item h3 {
+    color: #82d99a;
+}
+
+body.dark-theme .fertilizer-item {
+    background: #26372b;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .fertilizer-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Fertilizer Edit and Delete Buttons */
+.fertilizer-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.fertilizer-actions button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.fertilizer-actions .edit-btn {
+    background: #1976d2;
+    color: white;
+}
+
+.fertilizer-actions .delete-btn {
+    background: #d32f2f;
+    color: white;
+}
+
+.fertilizer-actions button:active {
+    opacity: 0.8;
+}
+
+/* STOCK MANAGEMENT */
+.stock-management {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--card-bg, #ffffff);
+}
+
+.stock-management h2 {
+    margin-bottom: 20px;
+}
+
+#stockForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#stockForm input,
+#stockForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#stockForm button {
+    padding: 13px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#stockBalanceList,
+#stockTransactionList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#stockBalanceList .card,
+#stockTransactionList .card {
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    overflow-wrap: anywhere;
+}
+
+#stockBalanceList strong {
+    color: #16803c;
+}
+
+/* DISTRIBUTION FORM */
+.distribution-form-section {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--card-bg, #ffffff);
+}
+
+.distribution-form-section h2 {
+    margin-bottom: 20px;
+}
+
+#distributionForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#distributionForm input,
+#distributionForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#distributionForm button {
+    padding: 13px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#distributionMessage {
+    margin-top: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* DISTRIBUTION FORM */
+.distribution-form-section {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--card-bg, #ffffff);
+}
+
+.distribution-form-section h2 {
+    margin-bottom: 20px;
+}
+
+#distributionForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#distributionForm input,
+#distributionForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#distributionForm button {
+    padding: 13px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#distributionMessage {
+    margin-top: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* DISTRIBUTION FORM */
+.distribution-form-section {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--card-bg, #ffffff);
+}
+
+.distribution-form-section h2 {
+    margin-bottom: 20px;
+}
+
+#distributionForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#distributionForm input,
+#distributionForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#distributionForm button {
+    padding: 13px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#distributionMessage {
+    margin-top: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* DISTRIBUTION HISTORY */
+.recent-distributions {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--card-bg, #ffffff);
+}
+
+.recent-distributions h2 {
+    margin-bottom: 20px;
+}
+
+.distribution-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.distribution-item {
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.distribution-item h3 {
+    margin-bottom: 12px;
+}
+
+.distribution-item p {
+    margin: 9px 0;
+}
+
+.distribution-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.distribution-status.distributed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.distribution-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* DARK MODE - FDMS SECTIONS */
+body.dark-theme .stock-management,
+body.dark-theme .distribution-form-section,
+body.dark-theme .recent-distributions {
+    background: #26372b;
+    color: #ffffff;
+}
+
+body.dark-theme .stock-management h2,
+body.dark-theme .stock-management h3,
+body.dark-theme .recent-distributions h2,
+body.dark-theme .distribution-item h3 {
+    color: #82d99a;
+}
+
+body.dark-theme #stockForm input,
+body.dark-theme #stockForm select,
+body.dark-theme #distributionForm input,
+body.dark-theme #distributionForm select {
+    background: #17231b;
+    color: #ffffff;
+    border-color: #526657;
+}
+
+body.dark-theme .distribution-item,
+body.dark-theme #stockBalanceList .card,
+body.dark-theme #stockTransactionList .card {
+    background: #26372b;
+    color: #ffffff;
+    border-color: #526657;
+}
+
+body.dark-theme .distribution-item p,
+body.dark-theme #stockBalanceList p,
+body.dark-theme #stockTransactionList p {
+    color: #ffffff;
+}
+
+/* ===== PROFESSIONAL FARMER TABLE ===== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.data-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table thead {
+    background: #166534;
+    color: #ffffff;
+}
+
+.data-table th,
+.data-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: #f0fdf4;
+}
+
+.data-table tbody tr:hover {
+    background: #dcfce7;
+}
+
+.data-table th {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.data-table td {
+    font-size: 14px;
+    color: #263238;
+}
+
+.data-table .edit-btn,
+.data-table .delete-btn {
+    margin: 3px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+body.dark-theme .table-responsive {
+    background: #1e293b;
+}
+
+body.dark-theme .data-table td {
+    color: #f1f5f9;
+    border-bottom-color: #475569;
+}
+
+body.dark-theme .data-table tbody tr:nth-child(even) {
+    background: #273449;
+}
+
+body.dark-theme .data-table tbody tr:hover {
+    background: #334155;
+}
+
+
+/* Payment Status Badges */
+.payment-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-paid {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-rejected {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Force Payment Status Colors */
+.payment-status.status-pending {
+    background: #fff3cd !important;
+    color: #856404 !important;
+}
+
+.payment-status.status-paid {
+    background: #d4edda !important;
+    color: #155724 !important;
+}
+
+.payment-status.status-rejected {
+    background: #f8d7da !important;
+    color: #721c24 !important;
+}
